@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Dafne ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(25,20,25,.52),rgba(25,20,25,.68)),
+      url("fotito.jpg") center/cover fixed;
+    color: #f8eee8;
+    font-family: Georgia, serif;
+}
+
+button { cursor: pointer; font-family: inherit; }
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.portada h1 {
+    font-size: clamp(42px,9vw,68px);
+    font-weight: normal;
+    font-style: italic;
+    margin: 10px;
+}
+
+.portada p {
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+.decoracion { font-size: 30px; margin: 15px; }
+
+.boton {
+    background: #e6c9c0;
+    color: #392a2b;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    font-size: 15px;
+    margin: 7px;
+    transition: .3s;
+}
+
+.boton:hover {
+    background: #fff0e9;
+    transform: translateY(-3px);
+}
+
+.seccion {
+    display: none;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 18px;
+    animation: aparecer .5s ease;
+}
+
+.seccion h2 {
+    text-align: center;
+    font-size: 34px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.subtitulo {
+    text-align: center;
+    opacity: .8;
+    margin-bottom: 30px;
+}
+
+.libro {
+    background: rgba(39,29,32,.87);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.carta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 4px;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.carta:last-child { border-bottom: none; }
+
+.carta-info { min-width: 0; }
+
+.carta-info strong {
+    display: block;
+    font-size: 18px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.carta-info small { opacity: .7; }
+
+.leer {
+    flex-shrink: 0;
+    background: #e6c9c0;
+    color: #392a2b;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 14px;
+}
+
+.pagina {
+    background: rgba(255,248,239,.97);
+    color: #352a29;
+    padding: 32px 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px #0005;
+    min-height: 350px;
+}
+
+.pagina h2 {
+    font-size: 31px;
+    margin: 15px 0 25px;
+    white-space: pre-line;
+}
+
+.numero {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #98756c;
+}
+
+.texto {
+    font-family: "Segoe Script","Brush Script MT",cursive;
+    font-size: 19px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.firma {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+.controles { text-align: center; margin-top: 23px; }
+
+.pie {
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    opacity: .8;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:480px) {
+    .carta { align-items: flex-start; }
+    .leer { padding: 8px 11px; font-size: 13px; }
+    .pagina { padding: 24px 17px; }
+    .texto { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="33.mp3" loop></audio>
+
+<section class="portada" id="portada">
+    <div class="decoracion">♡</div>
+    <h1>Para Dafne</h1>
+    <p>De Jhordan, para ti</p>
+    <div class="decoracion">✧ · ♡ · ✧</div>
+    <p>Una colección de quince historias</p>
+
+    <button class="boton" onclick="mostrarBiblioteca()">
+        Abrir nuestro libro
+    </button>
+
+    <button class="boton" id="botonMusica" onclick="reproducirMusica()">
+        ♫ Reproducir canción
+    </button>
+</section>
+
+<section class="seccion" id="biblioteca">
+    <h2>Nuestras quince historias</h2>
+    <p class="subtitulo">Cada carta guarda un pedacito de nosotros ♡</p>
+
+    <div class="libro" id="listaCartas"></div>
+
+    <div class="controles">
+        <button class="boton" onclick="volverPortada()">Volver a portada</button>
+    </div>
+</section>
+
+<section class="seccion" id="lector">
+    <div class="pagina">
+        <div class="numero" id="numeroCarta"></div>
+        <h2 id="tituloCarta"></h2>
+        <div class="texto" id="contenidoCarta"></div>
+        <div class="firma" id="firmaCarta"></div>
+    </div>
+
+    <div class="controles">
+        <button class="boton" onclick="cambiarCarta(-1)">← Anterior</button>
+        <button class="boton" onclick="mostrarBiblioteca()">Índice</button>
+        <button class="boton" onclick="cambiarCarta(1)">Siguiente →</button>
+    </div>
+</section>
+
+<div class="pie">Hecho con cariño, de Jhordan para Dafne ♡</div>
+
+<script>
+
+const cartas = [
+{
+numero:"I",
+titulo:"¿Si sabes del amor?",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"II",
+titulo:"Lluvia de flores sobre otoño",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"III",
+titulo:"El Día de Una Muerte Anunciada",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"IV",
+titulo:"La escuela del amor",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"V",
+titulo:"Mr Dashell",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"VI",
+titulo:"Hagamos un trato",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"VII",
+titulo:"Noches Blancas",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"VIII",
+titulo:"Algo que Quemar",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"IX",
+titulo:"Carta IX",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"X",
+titulo:"Carta X",
+texto:"[PENDIENTE: TEXTO ORIGINAL]"
+},
+{
+numero:"XI",
+titulo:"Cuéntame la historia",
+texto:`Amor , no sabes cómo quisiera que estés aquí a mi lado y poder ver una tarde juntos , ver cualquier cosa o hablar hasta de cosas insignificantes que  estoy seguro que serían momentos bonitos , pero aún así no te siento distante , se que eres reservada , bueno según tu , y según yo no tanto , según tu no se cómo seré yo , según yo hablo mucho y hay veces que me gustaría no abrir la boca , pero me reconforta saber que aún nos quedan 65 años en promedio de vida , y si se puede , espero estar un poco más de tiempo contigo .
+Desde pequeño siempre he sido un miedoso , le tengo miedo a estar solo de por vida o a la muerte , cosas simples que las siento como un miedo , pero eso no me importa mucho ahora, porque te tengo a ti y pues contigo pasar el tiempo me hace sentir menos solo y no me interesa la idea de la muerte ya que estar contigo es y será una ventaja que he tenido y tendré ,mucha gente no vive el amor de la forma en la que yo y tú la vivimos , cada persona sabe amar , de formas distintas pero siempre tiene algo en común , pensar en algo o alguien, yo pienso en ti y también en el futuro,y mucha gente no vive lo suficiente para saber que se siente ser amado o amada , espero que estos meses que llevamos juntos te hayan mostrado un pedacito de lo que puedes significar para alguien que no es tu familia , no soy el único que te ama , tus amigos , amigas , personas a las que ayudaste aunque sea con un consejo, todas estás personas amamos a Dafne ,y todos de formas y razones distintas , si crees lo contrario recuerda que soy como tu espejo y si a mí me aman a ti también te amaran , y si a ti te aman no creo encontrar más amor del que recibo de ti , 
+Siempre amo tener un momento para escribirte cosas pequeñas y un tanto personales y siempre amaré cada momento compartido a tu lado , amor no todo el universo mundo te va a amar y conmigo pasa lo mismo, pero recuerda que si piensas que son muchos los que no te valoran , siempre habremos personas como yo , que te aman , y siempre habrá alguien que me ame , y se que serás tu , soy una buena persona y mala persona,  eso no me importara porque en todas mis versiones cada una tendrá un espacio para aprender a amarte y agradezco poder decir alto  "Te Amo Dafne❤️”`
+},
+{
+numero:"XII",
+titulo:"Tu programa me cambio los colores",
+texto:`Llegaste a una TV muy antigua , era de colores pálidos y oscuros, aún vivía en colores de negro y blanco , muy monótono,  tu programa viste de aguamarina, un color nuevo para la TV , mi TV , en la sala de pronto cambio a colores , fue la primera vez que la vi de colores , nuevos y bonitos,
+Tenía una paleta de arcoiris y lo único que pensé fue que mi TV ya encontró un programa , el mejor y espero , que ese canal salga al aire todos los días ,este programa se estreno un 18 de agosto a las 5:03 PM ,y cada día renueva su contrato con mi TV ,hoy en día mi TV viste de colores , y de colores quiero verla , siento que soy como mi TV , porque tarde o temprano mostraré ante todos los logros de una persona, ante un país entero y lo presumire  , soy una TV , y tú el programa de color .`
+},
+{
+numero:"XIII",
+titulo:"Algo bonito",
+texto:`Desde que llegaste, mis días tienen algo especial.
+A tu lado, hasta el silencio se vuelve bonito.
+Fuiste una casualidad que terminó siendo importante.
+No necesito un motivo para elegirte cada día.
+Eres esa persona que alegra mis momentos más simples.
+
+Te pienso incluso cuando no estás cerca.
+En mis mejores recuerdos, siempre hay algo de ti.
+A tu lado aprendí que amar también es comprender.
+Me haces querer escribir mil palabras y quedarme corto pensando en ti.
+Ojalá la vida nos permita compartir muchísimas historias más, amor. ❤️`
+},
+{
+numero:"XIV",
+titulo:"Hora Naranja",
+texto:`Miro la tarde y quiero ver si est tarde fue tan bonita como aquella tarde del 18 de agosto que decidimos estar juntos , no la es , esa tarde pude sentir a mi mejor amiga , a mi novia y a una gran persona que vivían en un solo cuerpo , esa tarde conocí todas las formas de querer y soñar con que mañana será un día mejor , y ese sueño vive conmigo , no quiero dejar de soñar , ni de ser un soñador que pueda vivir en tus sueños y en los mios .
+Dicen que el amor es un sueño, el sueño más bonito que una persona tiene , ¿verdad ? 
+
+Tu eras un sueño , y ahora ese sueño se hizo realidad, durante la hora naranja que más amo , no de un lugar especial , ni en un día especial, pero tú lo volviste especial , no me interesa que me digan sobre las ciudades crepusculares , pero para mí tu eres mi tarde , mi hora naranja y mi mandarina , eres mi cómplice, compañera , mejor amiga y novia , en fin , eres mi amor , Mi Dafne.`
+},
+{
+numero:"XV",
+titulo:"El Eclipse de Dafne",
+subtitulo:"La de los ojos que me asustan pero me tienen re loco",
+texto:`Hola Dafne,
+Haber, primero que nada quiero decirte que te amo un montón, aun que a veces me mires con esa cara de que me vas a borrar del mapa y se me baje la presión XD. Enserio, no sé cómo le haces, pero tus ojos marrones casi negros están bien bonitos y cuando sonríes ya valí, me derrito ahí mismo.
+Es verdad que tu mirada y tu carácter aveces me dan miedo, pero de ese miedo bonito que te hace pensar que eres súper única. Si te pones seria, igual me encantas… aunque por dentro esté rezando para sobrevivir el día XD. A veces soy un poco tarado y no sé ni qué decir, pero te juro que me importas un montón.
+Gracias por existir, por tu sonrisa que tanto amo y por hacer que todo sea más divertido (y un poquito más peligroso para mi paz mental, pero así te quiero). Ojalá nunca cambies, o bueno, bájale un poquito cuando andes de malas XD.
+
+Te quiere mucho,
+Jhordan.`
+}
+];
+
+let cartaActual = 0;
+
+function ocultarTodo() {
+    document.getElementById("portada").style.display="none";
+    document.getElementById("biblioteca").style.display="none";
+    document.getElementById("lector").style.display="none";
+}
+
+function mostrarBiblioteca() {
+    ocultarTodo();
+    document.getElementById("biblioteca").style.display="block";
+    window.scrollTo(0,0);
+}
+
+function volverPortada() {
+    ocultarTodo();
+    document.getElementById("portada").style.display="flex";
+    window.scrollTo(0,0);
+}
+
+function construirBiblioteca() {
+    const lista=document.getElementById("listaCartas");
+
+    cartas.forEach((carta,indice)=>{
+        const elemento=document.createElement("div");
+        elemento.className="carta";
+
+        const info=document.createElement("div");
+        info.className="carta-info";
+
+        const titulo=document.createElement("strong");
+        titulo.textContent="Carta "+carta.numero;
+
+        const detalle=document.createElement("small");
+        detalle.textContent=carta.titulo;
+
+        const boton=document.createElement("button");
+        boton.className="leer";
+        boton.textContent="Leer carta";
+        boton.addEventListener("click",()=>abrirCarta(indice));
+
+        info.appendChild(titulo);
+        info.appendChild(detalle);
+        elemento.appendChild(info);
+        elemento.appendChild(boton);
+        lista.appendChild(elemento);
+    });
+}
+
+function abrirCarta(indice) {
+    cartaActual=indice;
+    mostrarContenido();
+    ocultarTodo();
+    document.getElementById("lector").style.display="block";
+    window.scrollTo(0,0);
+}
+
+function mostrarContenido() {
+    const carta=cartas[cartaActual];
+
+    document.getElementById("numeroCarta").textContent="CARTA "+carta.numero;
+    document.getElementById("tituloCarta").textContent=
+        carta.titulo+(carta.subtitulo?"\n"+carta.subtitulo:"");
+    document.getElementById("contenidoCarta").textContent=carta.texto;
+    document.getElementById("firmaCarta").textContent=
+        carta.numero==="XV"?"":"♡";
+}
+
+function cambiarCarta(direccion) {
+    const siguiente=cartaActual+direccion;
+
+    if(siguiente>=0 && siguiente<cartas.length) {
+        cartaActual=siguiente;
+        mostrarContenido();
+        window.scrollTo(0,0);
+    }
+}
+
+function reproducirMusica() {
+    const audio=document.getElementById("musica");
+    const boton=document.getElementById("botonMusica");
+
+    if(audio.paused) {
+        audio.play().then(()=>{
+            boton.textContent="♫ Pausar canción";
+        }).catch(()=>{
+            boton.textContent="No se pudo reproducir";
+        });
+    } else {
+        audio.pause();
+        boton.textContent="♫ Reproducir canción";
+    }
+}
+
+construirBiblioteca();
+
+</script>
+</body>
+</html>
